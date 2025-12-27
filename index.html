@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human Capitallist - Resume Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- LEFT PANEL: EDITOR -->
+        <aside class="editor-panel">
+            <header class="app-header">
+                <div class="logo">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <span>Human Capitallist</span>
+                </div>
+                <p class="tagline">Build your legacy.</p>
+            </header>
+
+            <div class="scroll-content">
+                <!-- Personal Details -->
+                <section class="form-section">
+                    <h2>Personal Details</h2>
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="e.g. John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="jobTitle">Job Title</label>
+                        <input type="text" id="jobTitle" placeholder="e.g. Senior Software Engineer">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" placeholder="+1 234 567 890">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" placeholder="New York, USA">
+                    </div>
+                     <div class="form-group">
+                        <label for="website">Website / LinkedIn</label>
+                        <input type="text" id="website" placeholder="linkedin.com/in/johndoe">
+                    </div>
+                    <div class="form-group">
+                        <label for="summary">Professional Summary</label>
+                        <textarea id="summary" rows="4" placeholder="Briefly describe your professional background..."></textarea>
+                    </div>
+                </section>
+
+                <hr class="divider">
+
+                <!-- Education -->
+                <section class="form-section" id="education-section">
+                    <div class="section-header">
+                        <h2>Education</h2>
+                        <button class="btn-add" id="add-education-btn"><i class="fa-solid fa-plus"></i> Add</button>
+                    </div>
+                    <div id="education-list">
+                        <!-- Education items will be added here dynamically -->
+                        <div class="dynamic-item" data-id="edu-1">
+                             <div class="form-group">
+                                <label>School / University</label>
+                                <input type="text" class="edu-school" placeholder="Harvard University">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Degree</label>
+                                    <input type="text" class="edu-degree" placeholder="B.Sc. Computer Science">
+                                </div>
+                                <div class="form-group">
+                                    <label>Year</label>
+                                    <input type="text" class="edu-year" placeholder="2018 - 2022">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="divider">
+
+                <!-- Experience -->
+                <section class="form-section" id="experience-section">
+                     <div class="section-header">
+                        <h2>Experience</h2>
+                        <button class="btn-add" id="add-experience-btn"><i class="fa-solid fa-plus"></i> Add</button>
+                    </div>
+                    <div id="experience-list">
+                        <!-- Experience items will be added here dynamically -->
+                         <div class="dynamic-item" data-id="exp-1">
+                             <div class="form-group">
+                                <label>Company Name</label>
+                                <input type="text" class="exp-company" placeholder="Google">
+                            </div>
+                            <div class="form-group">
+                                <label>Position</label>
+                                <input type="text" class="exp-position" placeholder="Software Engineer">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Start Date</label>
+                                    <input type="text" class="exp-start" placeholder="Jan 2022">
+                                </div>
+                                <div class="form-group">
+                                    <label>End Date</label>
+                                    <input type="text" class="exp-end" placeholder="Present">
+                                </div>
+                            </div>
+                             <div class="form-group">
+                                <label>Description</label>
+                                <textarea class="exp-description" rows="3" placeholder="Describe your responsibilities..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                 <hr class="divider">
+
+                <!-- Skills -->
+                <section class="form-section">
+                    <h2>Skills</h2>
+                     <div class="form-group">
+                        <label for="skills">Key Skills (Comma separated)</label>
+                        <textarea id="skills" rows="3" placeholder="Java, Python, Leadership, Public Speaking..."></textarea>
+                    </div>
+                </section>
+                
+                <footer class="app-footer">
+                    <button id="print-btn" class="btn-primary">Download PDF</button>
+                </footer>
+            </div>
+        </aside>
+
+        <!-- RIGHT PANEL: PREVIEW -->
+        <main class="preview-panel">
+            <div class="resume-container">
+                <div class="resume" id="resume-preview">
+                    <!-- Resume Header -->
+                    <header class="resume-header">
+                        <h1 id="preview-fullName">John Doe</h1>
+                        <p class="preview-jobTitle" id="preview-jobTitle">Senior Software Engineer</p>
+                        
+                        <div class="contact-info">
+                            <span id="preview-email">john@example.com</span>
+                            <span class="separator">•</span>
+                            <span id="preview-phone">+1 234 567 890</span>
+                            <span class="separator">•</span>
+                            <span id="preview-location">New York, USA</span>
+                            <span class="separator">•</span>
+                            <span id="preview-website">linkedin.com/in/johndoe</span>
+                        </div>
+                    </header>
+
+                    <!-- Summary -->
+                    <div class="resume-section">
+                        <h3 class="section-title">Professional Summary</h3>
+                        <p class="section-content" id="preview-summary">
+                            Experienced software engineer with a passion for developing innovative programs that expedite the efficiency and effectiveness of organizational success. Well-versed in technology and writing code to create systems that are reliable and user-friendly.
+                        </p>
+                    </div>
+
+                    <!-- Experience -->
+                     <div class="resume-section">
+                        <h3 class="section-title">Experience</h3>
+                        <div id="preview-experience-list">
+                             <div class="resume-item" data-id="exp-1">
+                                <div class="item-header">
+                                    <h4 class="item-title">Software Engineer</h4>
+                                    <span class="item-date">Jan 2022 - Present</span>
+                                </div>
+                                <div class="item-subtitle">Google</div>
+                                <p class="item-description">Developed and maintained web applications using React and Node.js. Collaborated with cross-functional teams to define, design, and ship new features.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="resume-section">
+                        <h3 class="section-title">Education</h3>
+                         <div id="preview-education-list">
+                            <div class="resume-item" data-id="edu-1">
+                                <div class="item-header">
+                                    <h4 class="item-title">Harvard University</h4>
+                                    <span class="item-date">2018 - 2022</span>
+                                </div>
+                                <div class="item-subtitle">B.Sc. Computer Science</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="resume-section">
+                         <h3 class="section-title">Skills</h3>
+                         <div class="skills-list" id="preview-skills">
+                            <span>Java</span>
+                            <span>Python</span>
+                            <span>React</span>
+                            <span>Node.js</span>
+                            <span>Leadership</span>
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
